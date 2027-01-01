@@ -24,6 +24,8 @@ def _reserve(network):
         if (doc["resource"], doc["state"], doc["freshness"]) != ("aave.reserve", "available", "observed"):
             return None
         row = doc["data"]
+        if type(row["chainId"]) is not int or type(row["decimals"]) is not int:
+            return None
         if (row["chainId"], row["asset"].lower(), row["pool"].lower(), row["decimals"]) != (chain, asset, pool, 6):
             return None
         stamp = row["blockTimestampMs"]
